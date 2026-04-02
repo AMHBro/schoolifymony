@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام إدارة مالية</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-pending">
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <h2>تسجيل الدخول</h2>
+        <p>ادخل بيانات الدخول للوصول إلى لوحة الإدارة المالية</p>
+        <form id="login-form" class="login-form">
+          <div class="field">
+            <label for="username">اسم المستخدم</label>
+            <input id="username" type="text" placeholder="ادخل اسم المستخدم" required />
+          </div>
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <input id="password" type="password" placeholder="ادخل كلمة المرور" required />
+          </div>
+          <button class="btn" type="submit">دخول</button>
+          <small id="login-error" class="login-error"></small>
+        </form>
+      </div>
+    </section>
+
+    <main id="app-container" class="container hidden">
+      <header class="app-header">
+        <div>
+          <h1>نظام إدارة مالية</h1>
+          <p>تسجيل المدخلات والمخرجات والاستثمار بسهولة</p>
+        </div>
+        <button id="logout-btn" class="btn danger" type="button">تسجيل خروج</button>
+      </header>
+
+      <section class="summary-grid">
+        <article class="card summary income">
+          <h2>إجمالي القبض</h2>
+          <p id="total-income">0</p>
+        </article>
+        <article class="card summary expense">
+          <h2>إجمالي الصرف</h2>
+          <p id="total-expense">0</p>
+        </article>
+        <article class="card summary investment">
+          <h2>إجمالي الاستثمار</h2>
+          <p id="total-investment">0</p>
+        </article>
+        <article class="card summary balance">
+          <h2>الرصيد الحالي</h2>
+          <p id="current-balance">0</p>
+        </article>
+      </section>
+
+      <section class="card form-card">
+        <h2>إضافة عملية جديدة</h2>
+        <form id="transaction-form">
+          <div class="field">
+            <label for="type">نوع العملية</label>
+            <select id="type" required>
+              <option value="income">قبض (مدخلات)</option>
+              <option value="expense">صرف (مخرجات)</option>
+              <option value="investment">استثمار</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="amount">المبلغ</label>
+            <input id="amount" type="number" min="1" step="1" placeholder="مثال: 400000" required />
+          </div>
+
+          <div class="field">
+            <label for="note">ملاحظة بجوار العملية</label>
+            <input id="note" type="text" maxlength="100" placeholder="مثال: للتسوق" required />
+          </div>
+
+          <button class="btn" type="submit">حفظ العملية</button>
+        </form>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-head">
+          <h2>سجل العمليات</h2>
+          <button id="clear-all" class="btn danger" type="button">حذف الكل</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>النوع</th>
+                <th>المبلغ</th>
+                <th>الملاحظة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
