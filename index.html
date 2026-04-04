@@ -14,11 +14,11 @@
         <form id="login-form" class="login-form">
           <div class="field">
             <label for="username">اسم المستخدم</label>
-            <input id="username" type="text" placeholder="ادخل اسم المستخدم" required />
+            <input id="username" name="username" type="text" autocomplete="username" required />
           </div>
           <div class="field">
             <label for="password">كلمة المرور</label>
-            <input id="password" type="password" placeholder="ادخل كلمة المرور" required />
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
           </div>
           <button class="btn" type="submit">دخول</button>
           <small id="login-error" class="login-error"></small>
@@ -30,75 +30,176 @@
       <header class="app-header">
         <div>
           <h1>نظام إدارة مالية</h1>
-          <p>تسجيل المدخلات والمخرجات والاستثمار بسهولة</p>
+          <p id="app-subtitle">القائمة الرئيسية</p>
         </div>
         <button id="logout-btn" class="btn danger" type="button">تسجيل خروج</button>
       </header>
 
-      <section class="summary-grid">
-        <article class="card summary income">
-          <h2>إجمالي القبض</h2>
-          <p id="total-income">0</p>
-        </article>
-        <article class="card summary expense">
-          <h2>إجمالي الصرف</h2>
-          <p id="total-expense">0</p>
-        </article>
-        <article class="card summary investment">
-          <h2>إجمالي الاستثمار</h2>
-          <p id="total-investment">0</p>
-        </article>
-        <article class="card summary balance">
-          <h2>الرصيد الحالي</h2>
-          <p id="current-balance">0</p>
-        </article>
+      <section id="page-home" class="page active">
+        <h2 class="section-title">اختر القسم</h2>
+        <div class="nav-grid">
+          <button type="button" class="nav-card" id="open-treasury">
+            <span class="nav-card-icon" aria-hidden="true">💰</span>
+            <span class="nav-card-title">الصندوق</span>
+            <span class="nav-card-desc">المدخلات والصرفيات مع التفاصيل</span>
+          </button>
+          <button type="button" class="nav-card" id="open-employees">
+            <span class="nav-card-icon" aria-hidden="true">👥</span>
+            <span class="nav-card-title">الموظفين</span>
+            <span class="nav-card-desc">إضافة موظفين وربط عمليات الصندوق بحساب كل موظف</span>
+          </button>
+        </div>
       </section>
 
-      <section class="card form-card">
-        <h2>إضافة عملية جديدة</h2>
-        <form id="transaction-form">
-          <div class="field">
-            <label for="type">نوع العملية</label>
-            <select id="type" required>
-              <option value="income">قبض (مدخلات)</option>
-              <option value="expense">صرف (مخرجات)</option>
-              <option value="investment">استثمار</option>
-            </select>
-          </div>
+      <section id="page-employees" class="page">
+        <button type="button" class="btn btn-ghost back-home" id="back-from-employees">← العودة للرئيسية</button>
 
-          <div class="field">
-            <label for="amount">المبلغ</label>
-            <input id="amount" type="number" min="1" step="1" placeholder="مثال: 400000" required />
-          </div>
+        <h2 class="section-title">الموظفين والحسابات المرتبطة</h2>
+        <p class="section-lead">
+          أضف موظفاً ثم اختره عند تسجيل عملية في <strong>الصندوق</strong> لربط المبلغ بحسابه (مثل صرف راتب أو قبض مرتجع).
+        </p>
 
-          <div class="field">
-            <label for="note">ملاحظة بجوار العملية</label>
-            <input id="note" type="text" maxlength="100" placeholder="مثال: للتسوق" required />
-          </div>
+        <section class="card form-card">
+          <h2>إضافة موظف</h2>
+          <form id="employee-form" class="form-employees">
+            <div class="field">
+              <label for="employee-name">الاسم الكامل</label>
+              <input id="employee-name" type="text" maxlength="80" placeholder="مثال: أحمد علي" required />
+            </div>
+            <div class="field">
+              <label for="employee-role">المسمى الوظيفي (اختياري)</label>
+              <input id="employee-role" type="text" maxlength="60" placeholder="مثال: محاسب" />
+            </div>
+            <button class="btn" type="submit">حفظ الموظف</button>
+          </form>
+        </section>
 
-          <button class="btn" type="submit">حفظ العملية</button>
-        </form>
+        <section class="card table-card">
+          <div class="table-head">
+            <h2>قائمة الموظفين والحركة المرتبطة</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="employees-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>المسمى</th>
+                  <th>عمليات مربوطة</th>
+                  <th>قبض مرتبط</th>
+                  <th>صرف مرتبط</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="employees-body"></tbody>
+            </table>
+          </div>
+        </section>
       </section>
 
-      <section class="card table-card">
-        <div class="table-head">
-          <h2>سجل العمليات</h2>
-          <button id="clear-all" class="btn danger" type="button">حذف الكل</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>التاريخ</th>
-                <th>النوع</th>
-                <th>المبلغ</th>
-                <th>الملاحظة</th>
-                <th>إجراء</th>
-              </tr>
-            </thead>
-            <tbody id="transactions-body"></tbody>
-          </table>
-        </div>
+      <section id="page-treasury" class="page">
+        <button type="button" class="btn btn-ghost back-home" id="back-from-treasury">← العودة للرئيسية</button>
+
+        <h2 class="section-title">الصندوق</h2>
+        <p class="section-lead">
+          <strong>القبض</strong> يزيد الرصيد، و<strong>المبالغ المصروفة (الصرف)</strong> تُطرح من
+          <strong>الرصيد الحالي</strong>.
+        </p>
+
+        <section class="summary-grid">
+          <article class="card summary income">
+            <h2>إجمالي القبض (المدخلات)</h2>
+            <p class="summary-hint">داخل الصندوق — نجمع (+) كل عمليات القبض</p>
+            <p id="total-income">0</p>
+          </article>
+          <article class="card summary expense">
+            <h2>إجمالي الصرف (المخرجات)</h2>
+            <p class="summary-hint">المصروفات تُجمع ثم تُطرح (−) من الرصيد الحالي</p>
+            <p id="total-expense">0</p>
+          </article>
+          <article class="card summary balance" id="balance-summary-card">
+            <h2>الرصيد الحالي</h2>
+            <p class="summary-hint">القبض − المصروفات</p>
+            <p id="current-balance" class="numeric-ltr" dir="ltr">0</p>
+          </article>
+        </section>
+
+        <article class="card formula-card">
+          <h3>كيفية حساب الرصيد</h3>
+          <p class="formula-rule">
+            <strong>الرصيد الحالي</strong> = <strong>مجموع القبض</strong>
+            &nbsp;—&nbsp;مجموع الصرف يُعرض منفصلاً ولا يدخل هذه المعادلة.
+          </p>
+          <p id="fund-breakdown" class="fund-breakdown" aria-live="polite"></p>
+          <p class="formula-note">
+            <strong>ملاحظة:</strong> عمليات «صرف» لا تغيّر قيمة «الرصيد الحالي» في هذا النظام؛ تبقى مرئية في إجمالي الصرف.
+          </p>
+          <p id="formula-detail" class="formula-detail" dir="ltr" translate="no"></p>
+        </article>
+
+        <section class="card form-card">
+          <h2>إضافة عملية للصندوق</h2>
+          <form id="transaction-form">
+            <div class="field field-span-full">
+              <fieldset class="tx-type-fieldset">
+                <legend class="fieldset-label">نوع العملية</legend>
+                <label class="tx-type-option">
+                  <input type="radio" name="tx-type" value="receipt" checked />
+                  <span>صرف — يُجمع ويُطرح من الرصيد الحالي</span>
+                </label>
+                <label class="tx-type-option">
+                  <input type="radio" name="tx-type" value="payment" />
+                  <span>قبض — يزيد الرصيد الحالي</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <div class="field">
+              <label for="amount">المبلغ</label>
+              <input id="amount" type="number" min="1" step="1" placeholder="مثال: 400000" required />
+            </div>
+
+            <div class="field">
+              <label for="note">ملاحظة بجوار العملية</label>
+              <input id="note" type="text" maxlength="100" placeholder="مثال: للتسوق" required />
+            </div>
+
+            <div class="field field-span-full">
+              <label for="employee-id">ربط بموظف (اختياري)</label>
+              <select id="employee-id" class="type-select-ltr" dir="ltr">
+                <option value="">— بدون ربط —</option>
+              </select>
+            </div>
+
+            <button class="btn" type="submit">حفظ العملية</button>
+          </form>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-head">
+            <h2>تفاصيل العمليات</h2>
+            <button id="clear-all" class="btn danger" type="button">حذف الكل</button>
+          </div>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-filter="all" role="tab" aria-selected="true">الكل</button>
+            <button type="button" class="tab" data-filter="receipt" role="tab" aria-selected="false">الصرفيات (مخرجات — خارج)</button>
+            <button type="button" class="tab" data-filter="payment" role="tab" aria-selected="false">المدخلات (قبض — داخل)</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>النوع</th>
+                  <th>المبلغ</th>
+                  <th>الموظف</th>
+                  <th>الملاحظة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body"></tbody>
+            </table>
+          </div>
+        </section>
       </section>
     </main>
 

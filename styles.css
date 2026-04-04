@@ -95,9 +95,157 @@ body {
   color: var(--muted);
 }
 
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.section-lead {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: right;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.nav-card-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.nav-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.nav-card-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+  margin-bottom: 14px;
+}
+
+.back-home {
+  width: auto;
+}
+
+.placeholder-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.formula-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.formula-rule {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.formula-detail {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.fund-breakdown {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.formula-note {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.summary-hint {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -136,6 +284,18 @@ body {
   color: var(--primary);
 }
 
+.numeric-ltr {
+  unicode-bidi: plaintext;
+}
+
+.summary.balance.is-deficit #current-balance {
+  color: var(--expense);
+}
+
+.summary.balance.is-surplus #current-balance {
+  color: var(--income);
+}
+
 .form-card h2,
 .table-card h2 {
   margin-top: 0;
@@ -146,6 +306,67 @@ form {
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 10px;
   align-items: end;
+}
+
+.form-employees {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+
+.field-span-full {
+  grid-column: 1 / -1;
+}
+
+.fieldset-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.tx-type-fieldset {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.tx-type-fieldset .fieldset-label {
+  padding: 0;
+  float: none;
+  width: 100%;
+  margin: 0 0 6px;
+}
+
+.tx-type-option {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.tx-type-option input {
+  margin: 0.2rem 0 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .form-employees {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-employees {
+    grid-template-columns: 1fr;
+  }
 }
 
 .field {
@@ -172,6 +393,11 @@ input:focus,
 select:focus {
   outline: 2px solid #bfdbfe;
   border-color: var(--primary);
+}
+
+.type-select-ltr {
+  direction: ltr;
+  text-align: left;
 }
 
 .btn {
@@ -204,7 +430,11 @@ select:focus {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 640px;
+  min-width: 760px;
+}
+
+table.employees-table {
+  min-width: 720px;
 }
 
 th,
@@ -228,11 +458,13 @@ th {
   color: #fff;
 }
 
-.badge.income {
+.badge.income,
+.badge.payment {
   background: var(--income);
 }
 
-.badge.expense {
+.badge.expense,
+.badge.receipt {
   background: var(--expense);
 }
 
